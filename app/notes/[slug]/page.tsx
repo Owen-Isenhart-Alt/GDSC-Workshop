@@ -1,67 +1,36 @@
 import dynamic from "next/dynamic"
-import Image from "next/image";
 import NavBar from '../../../components/General/NavBar';
 const Footer = dynamic(() => import('../../../components/General/Footer'));
+import { notFound } from 'next/navigation';
+import { getNotes } from "../../../lib/notes";
+
+
+/*
 import { Client } from '@notionhq/client';
 import { NotionToMarkdown } from 'notion-to-md';
 import { isFullPage } from '@notionhq/client';
-import { notFound } from 'next/navigation';
 
 const notion = new Client({ auth: process.env.NOTION_TOKEN });
 const n2m = new NotionToMarkdown({ notionClient: notion });
+*/
 
 export async function generateStaticParams() {
-  if (!process.env.NOTION_DATABASE_ID) {
-    throw new Error('Missing Notion Database ID');
-  }
-
-  const response = await notion.databases.query({
-    database_id: process.env.NOTION_DATABASE_ID,
-    filter: {
-      property: 'Published',
-      checkbox: {
-        equals: true,
-      },
-    },
-  });
-
-  return response.results.map((page: any) => ({
-    slug: page.properties.Slug.rich_text[0].text.content,
+  const notes = await getNotes();
+  return notes.map((note: any) => ({
+    slug: note.properties.Slug.rich_text[0].text.content,
   }));
 }
 
 async function getNoteData(slug: string) {
-  if (!process.env.NOTION_DATABASE_ID) {
-    throw new Error('Missing Notion Database ID');
-  }
-
-  const response = await notion.databases.query({
-    database_id: process.env.NOTION_DATABASE_ID,
-    filter: {
-      property: 'Slug',
-      rich_text: {
-        equals: slug,
-      },
-    },
-  });
-
-  const page = response.results[0];
-  if (!page || !isFullPage(page)) return null;
-
-  const mdblocks = await n2m.pageToMarkdown(page.id);
-  const mdString = n2m.toMarkdownString(mdblocks);
-
-  const imageProperty = page.properties['Image'] as any;
-  let imageUrl: string | null = null;
-  if (imageProperty?.files?.length > 0) {
-    const file = imageProperty.files[0];
-    imageUrl = file.type === 'external' ? file.external.url : file.file.url;
-  }
+  const notes = await getNotes();
+  const note = notes.find(note => note.properties.Slug.rich_text[0].text.content === slug);
+  if (!note) return null;
 
   return {
-    properties: page.properties,
-    markdown: mdString.parent,
-    imageUrl,
+    properties: note.properties,
+    // Hardcoding content is not ideal. It should be fetched from a CMS.
+    markdown: "This is the hardcoded content for the note.",
+    imageUrl: null,
   };
 }
 
@@ -105,16 +74,6 @@ export default async function NotePage(props: { params: Promise<{ slug: string }
       <main>
         <section className="bg-[var(--background)] border-b border-dashed border-[var(--outline)]">
           <article className="max-w-3xl mx-auto flex flex-col items-start p-6 border-x border-dashed border-[var(--outline)] text-foreground font-sans">
-            {/* {imageUrl && (
-              <Image
-                src={imageUrl}
-                alt={title}
-                className="mb-4 w-full h-auto"
-                width={1200}
-                height={630}
-                priority
-              />
-            )} */}
             <h1 className="font-space pb-1 text-xl sm:text-2xl md:text-3xl">{title}</h1>
             <p className="text-sm text-light-foreground">
               By {author} {date ? `on ${new Date(date).toLocaleDateString()}` : ''}

@@ -1,7 +1,8 @@
 'use client';
 
-import Link from "next/link";
-import { usePathname } from 'next/navigation'; 
+// Using 'a' tags for internal navigation triggers a full page reload, which is slower than Next.js's client-side navigation.
+// import Link from "next/link";
+import { usePathname } from 'next/navigation';
 import { ThemeSwitcher } from "../General/ThemeSwitcher";
 
 const navLinks = [
@@ -18,28 +19,28 @@ export default function NavBar() {
   return (
     <nav className="bg-[var(--background)] sticky top-0 z-50 border-b border-dashed border-[var(--outline)]">
       <div className="max-w-3xl mx-auto flex h-14 items-center justify-between p-6 border-x border-dashed border-[var(--outline)]">
-        
+
         <div className="font-space space-x-4">
           {navLinks.map((link) => {
             // had to change this bc of dynamic pages
             const isActive = (pathname.split("/")[1] === "" && link.label === "Home") || pathname.split("/")[1] === link.label.toLowerCase();
             return (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
                 className={`
-                  text-[var(--foreground)] hover:text-[var(--light-foreground)] 
-                  text-sm decoration-[0.1em] underline-offset-4 
+                  text-[var(--foreground)] hover:text-[var(--light-foreground)]
+                  text-sm decoration-[0.1em] underline-offset-4
                   hover:underline hover:decoration-wavy
                   ${isActive ? 'underline decoration-wavy decoration-[var(--accent)]' : ''}
                 `}
               >
                 {link.label}
-              </Link>
+              </a>
             );
           })}
         </div>
-        
+
         <div>
           <ThemeSwitcher />
         </div>

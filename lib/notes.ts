@@ -17,6 +17,9 @@ interface Note {
 }
 
 export async function getNotes(limit?: number): Promise<Note[]> {
+  /*
+  This is commented out because I'm not gonna give you my notion api key lmao
+
   if (!DATABASE_ID) {
     throw new Error('Missing Notion database ID');
   }
@@ -62,4 +65,43 @@ export async function getNotes(limit?: number): Promise<Note[]> {
     });
 
   return notes;
+  */
+
+  const hardcodedNotes: Note[] = [
+    {
+      id: "1",
+      properties: {
+        Title: { rich_text: [{ text: { content: "My First Note" } }] },
+        Author: { rich_text: [{ text: { content: "Owen Isenhart" } }] },
+        Date: { date: { start: "2024-01-01" } },
+        Tags: { multi_select: [{ name: "Next.js" }, { name: "Web Dev" }] },
+        Slug: { rich_text: [{ text: { content: "my-first-note" } }] },
+        ReadTime: { rich_text: [{ text: { content: "5 min read" } }] },
+      },
+    },
+    {
+      id: "2",
+      properties: {
+        Title: { rich_text: [{ text: { content: "My Second Note" } }] },
+        Author: { rich_text: [{ text: { content: "Owen Isenhart" } }] },
+        Date: { date: { start: "2024-02-01" } },
+        Tags: { multi_select: [{ name: "React" }, { name: "Tailwind" }] },
+        Slug: { rich_text: [{ text: { content: "my-second-note" } }] },
+        ReadTime: { rich_text: [{ text: { content: "8 min read" } }] },
+      },
+    },
+    {
+      id: "3",
+      properties: {
+        Title: { rich_text: [{ text: { content: "My Third Note" } }] },
+        Author: { rich_text: [{ text: { content: "Owen Isenhart" } }] },
+        Date: { date: { start: "2024-03-01" } },
+        Tags: { multi_select: [{ name: "TypeScript" }, { name: "Node.js" }] },
+        Slug: { rich_text: [{ text: { content: "my-third-note" } }] },
+        ReadTime: { rich_text: [{ text: { content: "12 min read" } }] },
+      },
+    },
+  ];
+
+  return Promise.resolve(limit ? hardcodedNotes.slice(0, limit) : hardcodedNotes);
 }

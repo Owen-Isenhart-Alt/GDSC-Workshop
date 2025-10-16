@@ -1,9 +1,12 @@
-import dynamic from 'next/dynamic'
-
+// import dynamic from 'next/dynamic'
 import NavBar from "../../components/General/NavBar";
 import AboutIntro from "../../components/About/AboutIntro";
 import TopicSegment from "../../components/About/TopicSegment";
-const Footer = dynamic(() => import("../../components/General/Footer"));
+// The better solution is to use dynamic imports for components that are not immediately visible in the viewport.
+// This allows the main bundle to be smaller and load faster.
+// const Footer = dynamic(() => import("../../components/General/Footer"));
+import Footer from "../../components/General/Footer";
+
 
 const topics = [
   {
@@ -38,8 +41,8 @@ const topics = [
     image: ["/images/about/luther.avif"],
     leftOrRight: false,
   },
-  
-  
+
+
 ];
 
 export default function About() {

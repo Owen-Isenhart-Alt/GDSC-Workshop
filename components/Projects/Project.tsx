@@ -1,4 +1,5 @@
-import Image from 'next/image';
+// The Next.js Image component automatically optimizes images. The `priority` prop also ensures that the LCP image is loaded as quickly as possible.
+// import Image from 'next/image';
 import Arrow from "../General/Arrow"
 interface ProjectProps {
   id: number;
@@ -20,8 +21,17 @@ export default function Project(props: ProjectProps) {
 
         {props.coverImage && (
           <div className="w-full mb-8">
+            {/*
             <Image
               priority
+              src={props.coverImage}
+              alt={props.title}
+              width={1200}
+              height={675}
+              className="rounded-lg object-cover"
+            />
+            */}
+            <img
               src={props.coverImage}
               alt={props.title}
               width={1200}

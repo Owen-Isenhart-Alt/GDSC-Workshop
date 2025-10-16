@@ -1,5 +1,6 @@
 'use client';
-import Link from "next/link";
+// Using 'a' tags for internal navigation triggers a full page reload, which is slower than Next.js's client-side navigation.
+// import Link from "next/link";
 import Arrow from "../General/Arrow";
 import { Circle } from "lucide-react";
 
@@ -39,7 +40,7 @@ export default function HomeNotes({ notes }: HomeNotesProps) {
                         if (!slug) return null;
 
                         return (
-                            <Link className="group relative flex w-full overflow-hidden border border-transparent hover:border-dashed hover:border-outline hover:cursor-pointer" href={`/notes/${slug}`} key={note.id}>
+                            <a className="group relative flex w-full overflow-hidden border border-transparent hover:border-dashed hover:border-outline hover:cursor-pointer" href={`/notes/${slug}`} key={note.id}>
                                 <div className="flex w-full flex-col p-4 font-sans">
                                     <h2 className="text-lg font-semibold lg:text-xl">{title}</h2>
                                     <p className="text-sans pb-2 text-sm md:text-base text-light-foreground flex flex-row">
@@ -53,16 +54,16 @@ export default function HomeNotes({ notes }: HomeNotesProps) {
                                         ))}
                                     </div>
                                 </div>
-                            </Link>
+                            </a>
                         );
                     })}
                 </div>
-                <Link href="/notes" className="group rounded-sm flex flex-row items-center justify-center gap-2 font-sans text-sm md:text-base mt-6 ml-4 px-4 py-1 bg-light-background border border-transparent border-dashed hover:border-[var(--outline)]">
+                <a href="/notes" className="group rounded-sm flex flex-row items-center justify-center gap-2 font-sans text-sm md:text-base mt-6 ml-4 px-4 py-1 bg-light-background border border-transparent border-dashed hover:border-[var(--outline)]">
                     See all
                     <div className="rotate-45 -translate-y-[1px]">
                         <Arrow />
                     </div>
-                </Link>
+                </a>
             </div>
         </section>
     );

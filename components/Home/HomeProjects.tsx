@@ -1,5 +1,6 @@
 import ProjectSlider from "./ProjectSlider";
-import Link from "next/link";
+// Using 'a' tags for internal navigation triggers a full page reload, which is slower than Next.js's client-side navigation.
+// import Link from "next/link";
 import Arrow from "../General/Arrow";
 
 const projects = [
@@ -58,13 +59,13 @@ export default function HomeProjects() {
               />
             ))}
           </div>
-          <Link href="/projects" className="group rounded-sm flex flex-row items-center justify-center gap-2 font-sans text-sm md:text-base mt-6 ml-4 px-4 py-1 bg-light-background border border-transparent border-dashed hover:border-[var(--outline)]">
+          <a href="/projects" className="group rounded-sm flex flex-row items-center justify-center gap-2 font-sans text-sm md:text-base mt-6 ml-4 px-4 py-1 bg-light-background border border-transparent border-dashed hover:border-[var(--outline)]">
             See all
             <div className="rotate-45 -translate-y-[1px]">
               <Arrow />
             </div>
 
-          </Link>
+          </a>
         </div>
 
       </section>
