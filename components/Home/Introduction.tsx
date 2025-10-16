@@ -1,6 +1,4 @@
 import Arrow from "../General/Arrow";
-// The Next.js Image component automatically optimizes images. The `priority` prop also ensures that the LCP image is loaded as quickly as possible.
-// import Image from "next/image"
 import { Sparkle } from "lucide-react"
 
 export default function Introduction() {
@@ -18,7 +16,6 @@ export default function Introduction() {
               </div>
             </div>
             <div className="w-3/10 md:w-1/4 flex flex-col items-start">
-              {/* <Image className="w-full rounded-3xl" src="/images/headshot.avif" width={600} height={600} alt="Headshot" priority /> */}
               <img className="w-full rounded-3xl" src="/images/headshot.avif" width={600} height={600} alt="Headshot" />
               <div className="fade overflow-hidden w-full whitespace-nowrap">
                 <div className="inline-block animate-scroll-x">

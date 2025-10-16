@@ -1,10 +1,7 @@
 'use client';
-// Using 'a' tags for internal navigation triggers a full page reload, which is slower than Next.js's client-side navigation.
-// import Link from "next/link";
 import Arrow from "../General/Arrow";
 import { Circle } from "lucide-react";
 
-// The Note interface can be moved to a types file for better organization
 interface Note {
     id: string;
     properties: {
@@ -32,7 +29,6 @@ export default function HomeNotes({ notes }: HomeNotesProps) {
                         const title = note.properties.Title.rich_text[0].text.content;
                         const author = note.properties.Author.rich_text[0].text.content;
                         const readTime = note.properties.ReadTime.rich_text[0].text.content;
-                        //const date = note.properties.Date.date.start;
 
                         const date = new Date(note.properties.Date.date.start);
                         const formattedDate = `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`;

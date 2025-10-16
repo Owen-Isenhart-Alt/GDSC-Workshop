@@ -1,6 +1,3 @@
-// import Image from "next/image";
-// Using 'a' tags for internal navigation triggers a full page reload, which is slower than Next.js's client-side navigation.
-// import Link from "next/link"
 
 interface ProjectSliderProps {
   title: string;
@@ -31,17 +28,6 @@ export default function ProjectSlider(props: ProjectSliderProps) {
         className="absolute right-0 top-0 w-48 transform-gpu transition-transform duration-400 ease-in-out
                translate-x-full group-hover:translate-x-0"
       >
-        {/*
-          The Next.js Image component automatically optimizes images.
-          Using a standard `img` tag bypasses these optimizations.
-          <Image
-            src={props.image}
-            alt={props.title}
-            width={props.width}
-            height={props.height}
-            style={{ objectFit: "contain" }}
-          />
-        */}
         <img
           src={props.image}
           alt={props.title}

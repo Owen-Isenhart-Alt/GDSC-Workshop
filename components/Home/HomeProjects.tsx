@@ -1,6 +1,4 @@
 import ProjectSlider from "./ProjectSlider";
-// Using 'a' tags for internal navigation triggers a full page reload, which is slower than Next.js's client-side navigation.
-// import Link from "next/link";
 import Arrow from "../General/Arrow";
 
 const projects = [
@@ -42,8 +40,6 @@ const projects = [
   },
 ];
 
-// should change it to make tags not show on mobile they take too much space
-// or maybe just show a couple like the main important ones
 export default function HomeProjects() {
   return (
     <>
